@@ -115,7 +115,6 @@ git push origin vX.Y.Z
 - 发布段：必定保留；根据工程实际裁剪子步骤（验证 / 写版本 / 预部署 / 发布），至少保留「写版本」+「发布」步骤
 - 验证命令 → 从 scripts / Makefile / CI 中提取实际 typecheck + build + test 命令
 - 预部署 → 有本机交付命令（CLI install / `wrangler deploy` / `npm publish` / docker / ...）→ MUST 保留；产物仅 CI 能产出（多平台二进制 / release page）→ 删除整段 + TL;DR 对应行
-- 写版本 MUST 先于预部署（交付产物需携带新版本号）
 - CI(GHA) → MUST NOT 写入等待 / 轮询 / 验证 CI 结果的步骤（`gh run watch` / `gh run list` / ...）；本条不影响「验证」段的本机 typecheck / build / test
 - 删除段落后重编号保持连续
 - 版本文件 → 识别所有含版本号的文件（package.json / CHANGELOG.md / CHANGELOG.dev.md / Cargo.toml / ...）
