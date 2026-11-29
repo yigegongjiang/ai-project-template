@@ -28,6 +28,6 @@
 2. 远端: 以 origin 中 owner 的 gh 账号建私有仓库: `GH_TOKEN="$(gh auth token --user <owner>)" gh repo create <owner>/<name> --private`
 3. system prompt: `~/.config/jj-agentic-launcher/project-prompts.yaml` 按项目性质把新路径加入对应分组; Xcode 类 variant 的分组 MUST 含 `sign`
 4. 填写: 新项目 README 的占位段 (价值主张 / 核心要求 / 使用) + CHANGELOG `[Unreleased]` 首条
-5. 首次发布: 新项目 `release.sh minor` (-> `v0.1.0`); 之后在新项目目录新开 session 开发 (AGENTS.md + yaml 注入在 session 启动时加载)
+5. 首次发布: 先在新项目目录新开 session (AGENTS.md + yaml 注入只在 session 启动时加载; Xcode 类 variant 的 Team ID 来自 `sign`), 再执行 `release.sh minor` (-> `v0.1.0`)
 
 > `macos-app` 图标为模板占位: 新项目替换 `Assets.xcassets` 内 `AppIcon` / `AppIconDebug`。
