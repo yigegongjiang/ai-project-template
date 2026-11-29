@@ -23,6 +23,7 @@
 
 ## 新建项目
 
+0. 无匹配 variant -> 先在本模板新增 variant 并按 [workflow.md](./workflow.md) 验证, 再生成
 1. 生成: `./scripts/new-project.sh <variant> <name>` -> 模板上级目录下 `<name>/`; 已 git init + origin (同模板 host / owner) + 初始 commit
 2. 远端: 以 origin 中 owner 的 gh 账号建私有仓库: `GH_TOKEN="$(gh auth token --user <owner>)" gh repo create <owner>/<name> --private`
 3. system prompt: `~/.config/jj-agentic-launcher/project-prompts.yaml` 按项目性质把新路径加入对应分组; Xcode 类 variant 的分组 MUST 含 `sign`

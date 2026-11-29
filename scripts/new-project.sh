@@ -21,6 +21,7 @@ variants="$(find "$template_dir/variants" -mindepth 1 -maxdepth 1 -type d -exec 
 [ -n "$variant" ] && [ -n "$name" ] || fail "用法: new-project.sh <variant> <name> [parent-dir]; variant: $variants"
 [ -d "$template_dir/variants/$variant" ] || fail "未知 variant: $variant"
 [[ "$name" =~ ^[a-z][a-z0-9-]*$ ]] || fail "name 须小写字母开头, 仅含 a-z 0-9 -"
+[[ "$name" != *"$token"* ]] || fail "name 不可包含占位名 $token"
 [ -d "$parent" ] || fail "parent-dir 不存在: $parent"
 dest="$(cd -- "$parent" && pwd)/$name"
 [ ! -e "$dest" ] || fail "已存在: $dest"

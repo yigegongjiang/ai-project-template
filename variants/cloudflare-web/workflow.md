@@ -13,7 +13,7 @@ bun install
 bun run dev    # 本地 dev server; 输出本地 URL
 ```
 
-- 验证: 以 dev 输出的 URL 为准, `curl` 接口 / `ego-browser` 检查页面
+- 验证: 访问 dev 输出的 URL
 
 # 发布
 
@@ -23,7 +23,7 @@ bun run dev    # 本地 dev server; 输出本地 URL
 
 1. 写 changelog: `CHANGELOG.md` 顶部 `## [Unreleased]` 段, 随改动 commit 到 worktree 分支
 2. 发布: `./scripts/release.sh [minor]`
-3. 线上验证: `curl` / `ego-browser` 访问 `wrangler deploy` 输出的 URL
+3. 线上验证: 访问 `wrangler deploy` 输出的 URL
 
 ## 1. 写 changelog
 
@@ -40,4 +40,4 @@ bun run dev    # 本地 dev server; 输出本地 URL
 
 ## 3. 线上验证
 
-`curl` / `ego-browser` 访问 `wrangler deploy` 输出的 URL, 确认本次变更生效。
+访问 `wrangler deploy` 输出的 URL, 确认本次变更生效。

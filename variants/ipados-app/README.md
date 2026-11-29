@@ -20,4 +20,4 @@ _一行价值主张: 是什么 + 解决什么问题_
 - 纯代码 UI; NEVER storyboard / xib; Info.plist 由构建生成
 - 原生 `jj-template.xcodeproj` + shared scheme `jj-template`; Automatic 签名, Team 只经脚本参数传入, NEVER 写入仓库文件
 - 仅 Release 一个构建配置 (无 Debug); Bundle ID `com.yigegongjiang.jj-template`
-- 持久化: iPadOS 无 `~/.config` -> App 沙盒 `Application Support/` 内 JSON 文件; 同样 MUST NOT UserDefaults
+- 持久化: iPadOS 无 `~/.config` -> 改用 App 沙盒 `Application Support/` 内 JSON 文件
