@@ -3,3 +3,5 @@ node_modules/
 /.react-router/
 /.wrangler/
 /worker-configuration.d.ts
+.dev.vars*
+.env*

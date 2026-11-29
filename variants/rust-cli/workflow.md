@@ -9,7 +9,7 @@
 # 调试
 
 ```bash
-cargo run -- <args>    # Debug 构建 + 运行; 读写本机数据的命令先确认只影响测试数据
+cargo run -- <args>    # Debug 构建 + 运行
 ```
 
 # 发布
