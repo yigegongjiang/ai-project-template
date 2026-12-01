@@ -18,20 +18,27 @@ variant="${1:-}"
 name="${2:-}"
 parent="${3:-$(dirname -- "$template_dir")}"
 variants="$(find "$template_dir/variants" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sort | tr '\n' ' ')"
-[ -n "$variant" ] && [ -n "$name" ] || fail "用法: new-project.sh <variant> <name> [parent-dir]; variant: $variants"
-[ -d "$template_dir/variants/$variant" ] || fail "未知 variant: $variant"
+[ "$#" -ge 2 ] && [ "$#" -le 3 ] && [ -n "$name" ] || fail "用法: new-project.sh <variant> <name> [parent-dir]; variant: $variants"
+[[ "$variant" =~ ^[a-z][a-z0-9-]*$ && -d "$template_dir/variants/$variant" ]] || fail "未知 variant: $variant"
 [[ "$name" =~ ^[a-z][a-z0-9-]*$ ]] || fail "name 须小写字母开头, 仅含 a-z 0-9 -"
 [[ "$name" != *"$token"* ]] || fail "name 不可包含占位名 $token"
 [ -d "$parent" ] || fail "parent-dir 不存在: $parent"
 dest="$(cd -- "$parent" && pwd)/$name"
-[ ! -e "$dest" ] || fail "已存在: $dest"
+[ ! -e "$dest" ] && [ ! -L "$dest" ] || fail "已存在: $dest"
 
 # 只替换仓库名: 新项目与模板同 host 别名 + owner, 账号信息不写进脚本。
 template_origin="$(git -C "$template_dir" remote get-url origin)"
 origin="${template_origin%/*}/$name.git"
 
 staging="$(mktemp -d)"
-trap 'rm -rf "$staging"' EXIT
+created_dest=0
+cleanup() {
+  rm -rf -- "$staging"
+  if [ "$created_dest" = 1 ]; then
+    rm -rf -- "$dest"
+  fi
+}
+trap cleanup EXIT
 
 # 复制已跟踪 + 未忽略的文件 (未提交改动也生效; 构建产物被 .gitignore 排除); tar 保留 symlink + 可执行位。
 (
@@ -44,6 +51,7 @@ trap 'rm -rf "$staging"' EXIT
 ) | tar -xf - -C "$staging"
 
 mkdir "$dest"
+created_dest=1
 cp -R "$staging/base/." "$dest/"
 cp -R "$staging/variants/$variant/." "$dest/"
 
@@ -54,10 +62,19 @@ find "$dest" -depth -name "*$token*" -print0 |
   done
 
 # 内容替换: 只改普通文本文件 (-type f 跳过 symlink, grep -I 跳过图片等二进制)。
-{ find "$dest" -type f -exec grep -lI -- "$token" {} + || true; } |
-  while IFS= read -r file; do
-    sed -i '' "s/$token/$name/g" "$file"
+# shellcheck disable=SC2016
+find "$dest" -type f -exec /bin/bash -e -c '
+  token="$1"
+  name="$2"
+  shift 2
+  for file do
+    if grep -qI -- "$token" "$file"; then
+      sed -i "" "s/$token/$name/g" "$file"
+    else
+      [ "$?" -eq 1 ] || exit 1
+    fi
   done
+' _ "$token" "$name" {} +
 
 leftover="$( { find "$dest" -name "*$token*"; find "$dest" -type f -exec grep -lI -e "$token" -e ai-project-template {} + || true; } )"
 [ -z "$leftover" ] || fail "残留模板标识: $leftover"
@@ -66,4 +83,5 @@ git -C "$dest" init -q -b master
 git -C "$dest" remote add origin "$origin"
 git -C "$dest" add -A
 git -C "$dest" commit -q -m "chore: init $variant skeleton"
+created_dest=0
 printf '已生成: %s\norigin: %s\n' "$dest" "$origin"

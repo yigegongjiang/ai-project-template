@@ -62,7 +62,7 @@ enum ConfigStore {
     static func load() {
         configFile.load()
         stateFile.load()
-        configFile.update { _ in }
+        configFile.writeIfMissing()
         do {
             let template = try encodeConfig(AppConfig())
             let url = directory.appendingPathComponent("config.default.jsonc")
@@ -152,6 +152,11 @@ private struct PersistedFile<Value: Codable & Equatable> {
         } catch {
             NSLog("\(ConfigStore.appName): write \(url.path) failed: \(error)")
         }
+    }
+
+    mutating func writeIfMissing() {
+        guard savedData == nil else { return }
+        update { _ in }
     }
 
     /// 缺失键或 null 取默认值 (新增字段不破坏旧文件), 其余按类型解码; jsonc 按 JSON5 解析 (注释 + 尾逗号).

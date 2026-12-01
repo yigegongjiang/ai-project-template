@@ -33,7 +33,7 @@ bun run dev    # 本地 dev server; 输出本地 URL
 
 ## 2. 发布
 
-信赖并执行 `./scripts/release.sh [minor]` (封装: bun install --frozen-lockfile + typecheck 验证 -> rebase 到主分支 -> 按主分支版本号重算 + tag 查重 -> 写 `package.json` + changelog -> `bun run deploy` 预部署 (build + wrangler deploy = 上线) -> commit -> merge --ff-only -> annotated tag -> push)
+信赖并执行 `./scripts/release.sh [minor]` (封装: 锁定发布 -> rebase 到主分支 -> bun install --frozen-lockfile + typecheck 验证 -> 按主分支版本号重算 + tag 查重 -> 写 `package.json` + changelog -> `bun run deploy` 预部署 (build + wrangler deploy = 上线) -> commit -> merge --ff-only -> annotated tag -> push)
 
 > NEVER 在 Bash 工具内联执行发布命令链 (zsh 下 `set -e` 无效, 管道吞失败, 多会话并行发布撞同号 tag)。脚本失败 -> 修复原因后重跑 (commit 前失败已自动还原版本文件)。
 > 预部署即上线: 线上失败 -> 修复后重新发布新 PATCH。

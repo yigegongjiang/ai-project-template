@@ -11,9 +11,10 @@ cargo build --release
 
 mkdir -p "$bin_dir"
 # 同目录临时文件 + mv = 原子替换: 正在运行的旧版不受影响。
-tmp="$bin_dir/.$name.install.$$"
-cp -f "target/release/$name" "$tmp"
+tmp="$(mktemp "$bin_dir/.$name.install.XXXXXXXX")"
+trap 'rm -f -- "$tmp"' EXIT
+install -m 755 "target/release/$name" "$tmp"
+"$tmp" --version
 mv -f "$tmp" "$bin_dir/$name"
 
-"$bin_dir/$name" --version
 printf '已安装: %s\n' "$bin_dir/$name"

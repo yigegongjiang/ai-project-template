@@ -19,6 +19,30 @@ xcodebuild -project jj-template.xcodeproj -scheme jj-template \
 test -x "$built_app/Contents/MacOS/jj-template"
 codesign --verify --strict "$built_app"
 
+staging="$(mktemp -d "/Applications/.jj-template.install.XXXXXXXX")"
+new_app="$staging/jj-template.app"
+backup_app="$staging/previous.app"
+installed_new=0
+installed_ok=0
+cleanup() {
+  if [ "$installed_ok" = 0 ]; then
+    if [ "$installed_new" = 1 ]; then
+      quit_app || true
+      rm -rf -- "$installed_app" || return
+    fi
+    if [ -e "$backup_app" ] || [ -L "$backup_app" ]; then
+      mv "$backup_app" "$installed_app" || {
+        echo "jj-template: previous app saved at $backup_app" >&2
+        return
+      }
+    fi
+  fi
+  rm -rf -- "$staging"
+}
+trap cleanup EXIT
+ditto "$built_app" "$new_app"
+codesign --verify --strict "$new_app"
+
 bundle_id="com.yigegongjiang.jj-template"
 # lsappinfo 按 bundle id 查运行中实例; 首次安装前 App 未注册, AppleScript `application id` 会报错, lsappinfo 返回空。
 running() {
@@ -38,10 +62,11 @@ quit_app() {
 
 quit_app
 
-rm -rf -- "$installed_app"
-ditto "$built_app" "$installed_app"
-codesign --verify --strict "$installed_app"
-trap quit_app EXIT
+if [ -e "$installed_app" ] || [ -L "$installed_app" ]; then
+  mv "$installed_app" "$backup_app"
+fi
+mv "$new_app" "$installed_app"
+installed_new=1
 open -g "$installed_app" # 后台启动, 不抢前台
 for _ in $(seq 50); do
   running && break
@@ -51,5 +76,5 @@ running || {
   echo "jj-template did not start." >&2
   exit 1
 }
-trap - EXIT
+installed_ok=1
 printf '已安装并打开: %s\n' "$installed_app"

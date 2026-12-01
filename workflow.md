@@ -17,6 +17,7 @@ git -C <scratch-dir>/<name> remote set-url origin <scratch-dir>/<name>.git    # 
 - 在生成项目内按其 workflow.md 跑调试 + `release.sh minor` (覆盖空远端首发)
 - `release.sh` 主流程改动: 另在任一 variant 测 worktree 分支发布 (主分支先前进一个 commit -> rebase + ff-merge + push)
 - 脚本改动: `shellcheck`
+- `release.sh` 同仓库串行。进程异常中止时，确认发布进程已退出，再清理 Git common directory 下的空 `release.lock` 目录。
 - 清理测试产物: `/Applications/<name>.app` + `~/.config/<name>` / iPad `xcrun devicectl device uninstall app` / `~/.local/bin/<name>`
 
 > `cloudflare-web` NEVER 真实 deploy (会在 Cloudflare 账号新建 Worker): 测试项目内把 `package.json#scripts.deploy` 改为 `react-router build` 并 commit 后再跑 `release.sh`。
