@@ -30,4 +30,10 @@
 4. 填写: 新项目 README 的占位段 (价值主张 / 核心要求 / 使用) + CHANGELOG `[Unreleased]` 首条
 5. 首次发布: 先在新项目目录新开 session (AGENTS.md + yaml 注入只在 session 启动时加载; Xcode 类 variant 的 Team ID 来自 `sign`), 再执行 `release.sh minor` (-> `v0.1.0`)
 
+已有仓库接入 variant (`new-project.sh` 拒绝已存在目录):
+
+1. 生成到临时目录: `./scripts/new-project.sh <variant> <name> <scratch-dir>` -> 丢弃其 `.git`
+2. 文件拷入已有仓库的 worktree 分支; 合并已有 AGENTS / README
+3. 首次发布前先 ff-merge 进主分支, 再在主 checkout 执行 `release.sh minor`: `release.sh` 从主分支 commit 读版本文件, 主分支缺该文件 -> `fatal: path '<版本文件>' exists on disk, but not in '<commit>'`
+
 > `macos-app` 图标为模板占位: 新项目替换 `Assets.xcassets` 内 `AppIcon` / `AppIconDebug`。
