@@ -1,6 +1,6 @@
 # AGENTS
 
-> 本仓库 = 新 sub project 的骨架模板; AI Only 维护。
+> AI Only 维护。
 > 默认 MUST; 仅例外用 SHOULD / MAY / MUST NOT / NEVER 标注。
 > 同时遵守 [base/AGENTS.md](./base/AGENTS.md) 的「工作模式」+「文档编写规范」。
 

@@ -27,5 +27,5 @@
 - 能一行不写两行, 能一个单词不写两个单词, 能列表不写段落; 短句; `->` `/` `+` 替连接词
 - 强度词: MUST / MUST NOT / SHOULD / MAY / NEVER
 - 单一信源: 跨文档用 link 引用; MUST NOT 复述事实 / system prompt 已有规则
-- AGENTS 只写 LLM 约束, MUST NOT 塞工程说明 / 命令 / 安装
+- AGENTS 只写 LLM 约束 (行为 / 权限 / 完成定义 / 路由); 项目介绍 (是什么 / 用途 / 功能 / 结构 / 模块说明) 只进 README; AGENTS 任何位置 (含头部「本仓库 = …」) MUST NOT 写项目介绍 / 命令 / 安装
 - 本段 = 全局写作标准; 其他 md 的 When Editing 仅补充各自特有约束
