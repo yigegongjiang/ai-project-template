@@ -1,6 +1,6 @@
 #!/bin/bash
 # 用法: new-project.sh <variant> <name> [parent-dir]
-#   variant = variants/ 下目录名; name = 新项目名 (小写字母开头, 仅 a-z 0-9 -)
+#   variant = variants/ 下目录名; name = 新项目名 (小写字母开头, 仅 a-z 0-9 -; CLI variant 另可 _)
 #   parent-dir 默认 = 模板仓库的上级目录 (与其他 sub project 并列)
 # 产出: <parent-dir>/<name>/ = base/ + variants/<variant>/; 占位名 jj-template -> <name>;
 #       git init + origin (与模板仓库同 host / owner) + 初始 commit。不访问网络。
@@ -20,7 +20,12 @@ parent="${3:-$(dirname -- "$template_dir")}"
 variants="$(find "$template_dir/variants" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sort | tr '\n' ' ')"
 [ "$#" -ge 2 ] && [ "$#" -le 3 ] && [ -n "$name" ] || fail "用法: new-project.sh <variant> <name> [parent-dir]; variant: $variants"
 [[ "$variant" =~ ^[a-z][a-z0-9-]*$ && -d "$template_dir/variants/$variant" ]] || fail "未知 variant: $variant"
-[[ "$name" =~ ^[a-z][a-z0-9-]*$ ]] || fail "name 须小写字母开头, 仅含 a-z 0-9 -"
+# 下划线只放行 CLI variant: App 的 Bundle ID / Worker 名不接受 `_`。
+name_pattern='^[a-z][a-z0-9-]*$'
+case "$variant" in
+  rust-cli | shell-cli) name_pattern='^[a-z][a-z0-9_-]*$' ;;
+esac
+[[ "$name" =~ $name_pattern ]] || fail "name 须小写字母开头, 仅含 a-z 0-9 - (CLI variant 另可 _)"
 [[ "$name" != *"$token"* ]] || fail "name 不可包含占位名 $token"
 [ -d "$parent" ] || fail "parent-dir 不存在: $parent"
 dest="$(cd -- "$parent" && pwd)/$name"
