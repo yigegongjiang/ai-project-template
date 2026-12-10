@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+
+VERSION="0.0.0"
+
+# --version 先于任何副作用: install-local.sh 用它验证安装产物。
+if [ "${1:-}" = --version ]; then
+  echo "jj-template $VERSION"
+  exit 0
+fi
+
+echo "Hello, world!"

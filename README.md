@@ -16,6 +16,7 @@
 | `macos-app` | Swift + AppKit macOS App | 装 `/Applications` + 后台启动 |
 | `ipados-app` | Swift + UIKit iPad App | 装已连接 iPad + 启动 |
 | `rust-cli` | Rust 单二进制 CLI | 装 `~/.local/bin` |
+| `shell-cli` | Bash 单脚本 CLI | 装 `~/.local/bin` |
 | `cloudflare-web` | Workers SSR + React Router | `wrangler deploy` 上线 |
 
 - 生成结果 = `base/` (AGENTS.md + CLAUDE.md symlink + CHANGELOG.md) + `variants/<variant>/`
